@@ -10,11 +10,15 @@ ClassRoom tổ chức việc học theo từng khóa học. Giảng viên chuẩ
 
 ## Chạy dự án
 
-Máy cần Node.js 22 trở lên và npm. Mở terminal tại thư mục gốc của dự án rồi cài các thư viện:
+Máy cần Node.js 22 trở lên và npm. Mở terminal tại thư mục gốc của dự án. Ưu tiên `npm ci` để cài đúng phiên bản trong các lockfile:
 
 ```bash
-npm run install:all
+npm ci
+npm --prefix server ci
+npm --prefix client ci
 ```
+
+Khi cần cập nhật dependency và lockfile trong quá trình phát triển, có thể dùng `npm run install:all` thay cho các lệnh trên.
 
 ### Chạy thử với dữ liệu mẫu
 
@@ -33,6 +37,10 @@ Giao diện mặc định ở **http://localhost:5173**. API ở **http://localh
 | Sinh viên | `student@classroom.local` |
 
 Tài khoản đăng ký từ giao diện luôn là sinh viên. Để tạo một giảng viên mới, đăng ký tài khoản rồi dùng tài khoản quản trị viên cấp vai trò giảng viên. Không cho phép người đăng ký tự cấp quyền quản trị.
+
+Dữ liệu demo gồm 4 khóa học với 24 bài học (20 bài đọc và 4 video tham khảo), 8 bài tập có thang điểm và hạn nộp. Các môn Web, UI/UX, JavaScript và phân tích dữ liệu có giáo trình riêng; tài khoản sinh viên mẫu được ghi danh sẵn vào 3 khóa học để trình diễn tiến độ. Mẫu đơn hàng trong môn dữ liệu được ghi rõ là dữ liệu thực hành, không phải giao dịch thật.
+
+Seed có thể chạy lại mà không nhân bản nội dung. Chỉ phần mô tả, bài đọc và đề bài mẫu cũ còn nguyên văn được nâng cấp; nội dung đã chỉnh sửa, trạng thái khóa học, hạn nộp, tiến độ, bài nộp và điểm được giữ nguyên. Thêm bài học có thể làm tỷ lệ hoàn thành giảm vì tổng số bài tăng. Với chế độ demo, nội dung được bổ sung khi khởi động `npm run dev:demo`; với MongoDB cấu hình riêng, chạy `npm run seed` trên đúng database phát triển. Không dùng lệnh seed với dữ liệu Production.
 
 ### Dùng MongoDB của bạn
 
@@ -83,6 +91,17 @@ scripts/report/         Mã tạo lại báo cáo
 ```
 
 Dữ liệu chính gồm Users, Courses, Enrollments và Assignments. Các collection Categories, Lessons và Submissions lưu danh mục, học liệu và bài nộp. Enrollment nối một sinh viên với một khóa học, còn Submission nối sinh viên với một bài tập. Các cặp này có unique index để tránh ghi danh hoặc tạo bài nộp trùng.
+
+## Ảnh bìa môn học
+
+Ảnh WebP trong `client/src/assets/course-covers` minh họa chủ đề khóa học, không phải danh sách giáo trình bắt buộc. Ảnh được chọn theo tên môn học hoặc danh mục và không phụ thuộc thứ tự hiển thị. Nguồn bìa sách:
+
+- [HTML & CSS: Design and Build Websites — Jon Duckett](https://covers.openlibrary.org/b/isbn/9781118008188-L.jpg?default=false), qua Open Library.
+- [Don’t Make Me Think, Revisited — Steve Krug](https://covers.openlibrary.org/b/isbn/9780321965516-L.jpg?default=false), qua Open Library.
+- [Eloquent JavaScript — Marijn Haverbeke](https://eloquentjavascript.net/), ảnh từ website của sách.
+- [Python Data Science Handbook — Jake VanderPlas](https://covers.openlibrary.org/b/isbn/9781491912058-L.jpg?default=false), qua Open Library.
+
+Bìa sách thuộc quyền của tác giả/nhà xuất bản tương ứng. Chạy `npm --prefix client test` để kiểm tra ánh xạ môn học và tài nguyên ảnh cục bộ.
 
 ## Chuẩn bị nộp GitHub
 

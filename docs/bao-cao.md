@@ -60,8 +60,10 @@ API dùng JSON cho các thao tác nghiệp vụ và dùng middleware upload ở 
 | `POST /api/courses/:id/enroll` | Student | Ghi danh vào khóa học |
 | `PATCH /api/courses/:id/progress` | Student | Cập nhật bài học đã hoàn thành |
 | `GET /api/enrollments/me` | Student | Xem các khóa học đã ghi danh |
-| `POST/PATCH/DELETE /api/courses/:courseId/lessons...` | Teacher hoặc admin | Quản lý bài học và tệp học liệu |
-| `POST/PATCH/DELETE /api/courses/:courseId/assignments...` | Teacher hoặc admin | Quản lý bài tập |
+| `POST /api/courses/:courseId/lessons` | Teacher hoặc admin | Tạo bài học và tệp học liệu |
+| `PATCH /api/lessons/:id`, `DELETE /api/lessons/:id` | Teacher hoặc admin | Sửa hoặc xóa bài học |
+| `POST /api/courses/:courseId/assignments` | Teacher hoặc admin | Tạo bài tập |
+| `PATCH /api/assignments/:id`, `DELETE /api/assignments/:id` | Teacher hoặc admin | Sửa hoặc xóa bài tập |
 | `POST /api/assignments/:id/submissions` | Student | Nộp bài và tệp đính kèm |
 | `PATCH /api/submissions/:id/grade` | Teacher hoặc admin | Chấm bài và lưu nhận xét |
 
@@ -85,11 +87,15 @@ Luồng sử dụng của sinh viên bắt đầu từ danh mục, chuyển sang
 
 ## 7. Hướng dẫn cài đặt và chạy
 
-Môi trường cần Node.js từ phiên bản 22 và npm. Tại thư mục gốc, cài thư viện cho cả client và server bằng lệnh sau:
+Môi trường cần Node.js từ phiên bản 22 và npm. Tại thư mục gốc, ưu tiên cài đúng phiên bản trong lockfile cho cả client và server:
 
 ```bash
-npm run install:all
+npm ci
+npm --prefix server ci
+npm --prefix client ci
 ```
+
+Lệnh `npm run install:all` vẫn có thể dùng khi phát triển và cần cập nhật dependency cùng lockfile.
 
 Để chạy thử với dữ liệu mẫu, dùng chế độ demo:
 
@@ -121,12 +127,13 @@ Sau khi build, frontend được biên dịch vào `client/dist`; lệnh `npm st
 
 ## 8. Kiểm thử và đánh giá
 
-Bộ kiểm thử API hoàn thành với kết quả **9/9 kiểm thử đạt trong 4,17 giây**. Kết quả này được ghi nhận bằng lệnh `npm test`, bên cạnh việc build frontend cũng hoàn thành với Vite 6.4.6 trong 2,68 giây khi chạy `npm run build`. Việc tách hai kết quả giúp phân biệt kiểm tra nghiệp vụ phía server với kiểm tra khả năng biên dịch và đóng gói giao diện.
+Bộ kiểm thử API hoàn thành trên Windows với Node.js 24.18.1 và MongoDB 8.3.16, đạt **9/9 kiểm thử trong 3,28 giây**. Kết quả này được ghi nhận bằng lệnh `npm test`, bên cạnh việc build frontend cũng hoàn thành với Vite 6.4.6 trong 2,12 giây khi chạy `npm run build`. Việc tách hai kết quả giúp phân biệt kiểm tra nghiệp vụ phía server với kiểm tra khả năng biên dịch và đóng gói giao diện.
 
 | Hạng mục | Lệnh hoặc môi trường | Kết quả thực tế |
 | --- | --- | --- |
-| Kiểm thử API | `npm test` | PASS, 9/9 trong 4,17 giây |
-| Build giao diện | `npm run build` | PASS, Vite 6.4.6 trong 2,68 giây |
+| Kiểm thử API | `npm test` | PASS, 9/9 trong 3,28 giây |
+| Build giao diện | `npm run build` | PASS, Vite 6.4.6 trong 2,12 giây |
+| Audit dependency | `npm audit` ở thư mục gốc, server và client | 0 lỗ hổng được báo cáo |
 | Kiểm tra trình duyệt | Demo tại `localhost:5173` | Đã xác minh root và chụp 5 màn hình theo vai trò/chức năng |
 
 Kết quả kiểm thử được đọc cùng các thay đổi bảo mật ở backend: route đăng nhập và đăng ký có giới hạn tần suất, route nghiệp vụ yêu cầu JWT, còn quyền admin, teacher và student được kiểm tra ở server. Mã nguồn đã được tạo repository GitHub công khai tại https://github.com/CodeWithBao/online-classroom-mern; repository không chứa node_modules, .env hoặc dữ liệu MongoDB cục bộ.

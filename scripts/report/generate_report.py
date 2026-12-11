@@ -240,7 +240,12 @@ def main():
     parser.add_argument('--check', action='store_true', help='Validate prerequisites; do not create a PDF')
     parser.add_argument('--final', action='store_true')
     parser.add_argument('--evidence', type=Path)
+    parser.add_argument('--render-dir', type=Path, default=ROOT / 'docs/report-assets/rendered',
+                        help='Thư mục trong dự án để lưu ảnh trang dùng cho kiểm tra PDF')
     args = parser.parse_args()
+    render_dir = args.render_dir.resolve()
+    if not render_dir.is_relative_to(ROOT):
+        parser.error('--render-dir phải trỏ đến thư mục bên trong dự án.')
     fonts = prerequisites()
     source = SOURCE.read_text(encoding='utf-8')
     if args.check:
@@ -255,7 +260,6 @@ def main():
     run_skill('toc_validate.py', 'check-pdf', OUTPUT)
     run_skill('pdf_qa.py', '--skip-cover', OUTPUT)
     import fitz
-    render_dir = ROOT / 'docs/report-assets/rendered'
     render_dir.mkdir(parents=True, exist_ok=True)
     with fitz.open(OUTPUT) as pdf:
         for i, page in enumerate(pdf):

@@ -21,4 +21,4 @@ export async function storeFile(file, pdfOnly=false) {
 }
 export async function removeFile(file) { if(file?.filename) await unlink(path.join(uploadRoot,path.basename(file.filename))).catch(e=>{if(e.code!=='ENOENT') throw e;}); }
 export function publicFile(doc,kind) { const data=doc.toJSON(); if(doc.file) { data.file={originalName:doc.file.originalName,mimeType:doc.file.mimeType,size:doc.file.size}; data.fileUrl=`/api/${kind}/${doc._id}/file`; } return data; }
-export function download(res,file) { if(!file) fail(404,'No file attached'); res.set('X-Content-Type-Options','nosniff'); res.type(file.mimeType); return res.download(path.join(uploadRoot,path.basename(file.filename)),file.originalName); }
+export function download(res,file) { if(!file) fail(404,'No file attached'); res.set('X-Content-Type-Options','nosniff'); res.type(file.mimeType); return res.download(path.basename(file.filename),file.originalName,{root:uploadRoot}); }
