@@ -1,93 +1,98 @@
 # Online Classroom
 
-Báo cáo cuối kỳ môn Lập trình Web
+**Báo cáo đồ án cuối kỳ môn Lập trình Web**
 
-Sinh viên thực hiện: **Phạm Đình Bảo**  
-Mã số sinh viên: **1822040642**  
-Hình thức thực hiện: **Cá nhân**  
+Sinh viên thực hiện: **Phạm Đình Bảo**
+
+Mã số sinh viên: **1822040642**
+
+Hình thức thực hiện: **Cá nhân**
+
 Công nghệ: **MongoDB, Express, React và Node.js (MERN)**
 
 ## 1. Giới thiệu đề tài
 
-Online Classroom là ứng dụng lớp học trực tuyến được xây dựng để gom các hoạt động học tập vào một quy trình thống nhất. Người học có thể tìm khóa học đang mở, ghi danh, đọc bài học, theo dõi tiến độ và nộp bài ngay trong lớp. Ở phía quản lý, giảng viên tổ chức khóa học, danh mục, bài học và bài tập; quản trị viên quản lý tài khoản và danh mục. Cách tổ chức này giúp thông tin khóa học, nội dung học và kết quả bài nộp được liên kết thay vì nằm rời rạc ở nhiều nơi.
+Online Classroom là hệ thống lớp học trực tuyến hỗ trợ tổ chức khóa học, học liệu, bài tập và kết quả học tập trong cùng một ứng dụng. Sinh viên có thể tìm khóa học đang mở, ghi danh, đọc bài học, theo dõi tiến độ và nộp bài. Giảng viên chuẩn bị nội dung, giao bài và chấm bài; quản trị viên quản lý tài khoản cùng danh mục khóa học.
 
-Mục tiêu của đề tài không chỉ là tạo các màn hình hiển thị dữ liệu mà còn bảo vệ các thao tác ở API. Mật khẩu được băm bằng bcrypt, phiên đăng nhập dùng JWT, còn việc kiểm tra vai trò, chủ sở hữu khóa học và trạng thái ghi danh được thực hiện ở backend. Báo cáo mô tả phiên bản đã triển khai và các kết quả kiểm chứng được cung cấp cùng mã nguồn; các đề xuất chưa thực hiện được tách riêng ở phần hướng phát triển.
+Đề tài tập trung triển khai một ứng dụng web có phân quyền ở cả giao diện lẫn API. Mật khẩu được băm bằng bcrypt; JWT xác thực các yêu cầu cần đăng nhập. Backend kiểm tra vai trò, quyền sở hữu khóa học và trạng thái ghi danh trước khi cho phép thao tác với dữ liệu. Các nội dung dưới đây mô tả cấu trúc, nghiệp vụ và kết quả kiểm thử của mã nguồn hiện tại.
 
-## 2. Phạm vi và chức năng
+## 2. Chức năng và phạm vi
 
-Ứng dụng có ba nhóm quyền chính. Quản trị viên quản lý người dùng, khóa hoặc mở khóa tài khoản và duy trì danh mục khóa học. Giảng viên tạo và quản lý khóa học, thêm bài học, giao bài tập, xem danh sách sinh viên và chấm bài kèm nhận xét. Sinh viên xem danh mục khóa học đang mở, ghi danh, đọc tài liệu, đánh dấu bài học đã hoàn thành và gửi bài làm.
+Quản trị viên xem danh sách người dùng, phân quyền giảng viên, khóa hoặc mở khóa tài khoản và quản lý danh mục. Giảng viên tạo khóa học, cập nhật trạng thái, bổ sung bài học, giao bài tập, xem danh sách sinh viên đã ghi danh và chấm bài kèm nhận xét. Sinh viên xem các khóa học đang mở, ghi danh, đọc nội dung dạng văn bản, mở video tham khảo hoặc tải tài liệu PDF; tiến độ được cập nhật theo từng bài học.
 
-Một khóa học có thể ở trạng thái bản nháp, đã mở hoặc đã đóng. Khóa học bản nháp chưa xuất hiện trong danh sách để sinh viên ghi danh. Bài học hỗ trợ nội dung văn bản, liên kết video và tệp PDF; bài tập có hạn nộp và điểm tối đa, còn bài nộp có thể chứa văn bản hoặc tệp đính kèm. Sau khi bài đã được chấm, lần nộp mới không được ghi đè kết quả đã chấm.
+Khóa học có trạng thái bản nháp, đang mở hoặc đã đóng. Bài tập lưu hạn nộp và điểm tối đa; bài làm có thể gửi dưới dạng văn bản hoặc tệp được hỗ trợ. Sinh viên không thể thay thế bài đã được chấm. Các thao tác quan trọng được kiểm tra ở máy chủ, do đó việc ẩn nút trên giao diện không phải cơ chế phân quyền duy nhất.
 
-## 3. Kiến trúc và tổ chức mã nguồn
+## 3. Kiến trúc MERN và tổ chức mã nguồn
 
-React đảm nhiệm giao diện trình duyệt bằng functional components, hooks và Context. Express chạy trên Node.js cung cấp REST API, nhận yêu cầu và chuyển nghiệp vụ đến các controller. MongoDB được truy cập qua các schema Mongoose để lưu người dùng, khóa học, nội dung học và bài nộp. Nhờ tách lớp như vậy, giao diện chịu trách nhiệm trình bày và điều hướng, trong khi backend giữ vai trò kiểm tra dữ liệu, quyền truy cập và trạng thái nghiệp vụ.
+Giao diện được xây dựng bằng React, sử dụng functional components, hooks, Context API và React Router. Vite phục vụ quá trình phát triển và đóng gói frontend. Các trang hiển thị dữ liệu từ API, quản lý phiên đăng nhập và điều hướng theo vai trò.
 
-Mã nguồn phía client nằm trong `client/src`, gồm phần khởi tạo ứng dụng, Context, các trang và CSS. Phía server được chia thành `models`, `controllers`, `routes`, `middleware` và các mô-đun cấu hình, seed, upload. Router gắn dưới tiền tố `/api`; middleware xác thực được áp dụng sau các route công khai cho health check, đăng ký và đăng nhập. Các route yêu cầu quyền đều kiểm tra JWT và vai trò ở server, không phụ thuộc vào việc nút thao tác có được hiển thị trên giao diện hay không.
+Backend chạy trên Node.js với Express, cung cấp REST API dưới tiền tố `/api`. Route chuyển yêu cầu đến middleware và controller; middleware xác thực JWT, kiểm tra quyền và giới hạn tần suất cho một số endpoint công khai. Mongoose ánh xạ dữ liệu MongoDB thông qua các model. Tệp tải lên được kiểm soát loại và dung lượng trước khi lưu.
+
+Mã nguồn client nằm trong `client/src`; server được tổ chức theo `models`, `controllers`, `routes`, `middleware` và các mô-đun cấu hình, seed, upload. Cách phân lớp này tách phần trình bày khỏi nghiệp vụ và truy cập dữ liệu, đồng thời giúp các luồng kiểm thử gọi API mà không phụ thuộc trực tiếp vào giao diện.
 
 ## 4. Thiết kế cơ sở dữ liệu
 
-Các model dùng timestamps và ẩn trường phiên bản khi chuyển sang JSON. Người dùng có tên, email duy nhất, mật khẩu, vai trò và trạng thái bị khóa; phương thức chuyển JSON loại bỏ mật khẩu trước khi trả dữ liệu. Category lưu tên danh mục duy nhất và mô tả. Course liên kết với Category và User giữ vai trò giảng viên, đồng thời có cấp độ và trạng thái. Bảng dưới đây tóm tắt trách nhiệm và quan hệ chính của từng nhóm dữ liệu.
+Các model dùng timestamps. Thông tin xác thực không được trả về trong dữ liệu người dùng; mật khẩu được loại khỏi đối tượng JSON. Quan hệ giữa khóa học, người dạy, danh mục, sinh viên ghi danh và bài làm được biểu diễn bằng tham chiếu giữa các collection.
 
 | Collection | Trường và quan hệ chính | Vai trò trong nghiệp vụ |
 | --- | --- | --- |
 | Users | `name`, `email`, `password`, `role`, `isBlocked` | Danh tính, xác thực và phân quyền |
 | Categories | `name`, `description` | Phân loại khóa học; tên là duy nhất |
-| Courses | `title`, `description`, `category`, `teacher`, `level`, `status` | Khóa học và trạng thái mở ghi danh |
-| Enrollments | `course`, `student`, `completedLessons` | Ghi danh và tiến độ bài học |
-| Assignments | `course`, `title`, `description`, `dueDate`, `maxScore` | Yêu cầu bài tập và hạn nộp |
-| Lessons | `course`, `title`, `type`, `content`, `videoUrl`, `file` | Nội dung văn bản, video hoặc PDF |
+| Courses | `title`, `description`, `category`, `teacher`, `level`, `status` | Thông tin khóa học và trạng thái ghi danh |
+| Enrollments | `course`, `student`, `completedLessons` | Quan hệ ghi danh và tiến độ học tập |
+| Assignments | `course`, `title`, `description`, `dueDate`, `maxScore` | Đề bài, hạn nộp và điểm tối đa |
+| Lessons | `course`, `title`, `type`, `content`, `videoUrl`, `file` | Bài đọc, video hoặc tài liệu PDF |
 | Submissions | `assignment`, `student`, `text`, `file`, `grade`, `feedback` | Bài làm, điểm và nhận xét |
 
-Enrollment nối một sinh viên với một khóa học và có unique index trên cặp `course`–`student`, nhờ đó một sinh viên không thể tạo bản ghi ghi danh trùng. Submission cũng có unique index trên cặp `assignment`–`student`, phù hợp với quy tắc mỗi sinh viên có một bài nộp cho một bài tập. Các trường tệp được lưu với tên tệp, tên gốc, MIME type và kích thước; nội dung tệp không được đưa vào phản hồi thông thường khi schema đặt `select: false`.
+Enrollment có unique index trên cặp `course`–`student`, ngăn một sinh viên ghi danh trùng vào cùng khóa học. Submission có unique index trên cặp `assignment`–`student`, phù hợp với quy tắc một bài nộp hiện hành cho mỗi sinh viên và bài tập. Thông tin tệp gồm tên gốc, MIME type và kích thước; nội dung tệp được bảo vệ khỏi các truy vấn thông thường.
 
-## 5. Thiết kế API
+## 5. Tài liệu API
 
-API dùng JSON cho các thao tác nghiệp vụ và dùng middleware upload ở những route nhận tệp. Đăng ký và đăng nhập là các route công khai, được giới hạn tần suất; các route còn lại đi qua middleware JWT. Sau khi xác thực, middleware vai trò phân biệt `admin`, `teacher` và `student`. Bảng sau ghi các endpoint đã đối chiếu trong router của phiên bản hoàn thành.
+API nhận và trả dữ liệu nghiệp vụ ở dạng JSON. Các endpoint nhận tệp sử dụng middleware upload riêng. Đăng ký và đăng nhập là endpoint công khai; những endpoint còn lại yêu cầu JWT và được kiểm tra quyền ở backend. Các vai trò trong mã nguồn là `admin`, `teacher` và `student`.
 
 | Phương thức và đường dẫn | Quyền truy cập | Chức năng chính |
 | --- | --- | --- |
 | `GET /api/health` | Công khai | Kiểm tra trạng thái API |
-| `POST /api/auth/register` | Công khai | Đăng ký tài khoản sinh viên |
+| `POST /api/auth/register` | Công khai | Tạo tài khoản sinh viên |
 | `POST /api/auth/login` | Công khai | Đăng nhập và nhận JWT |
 | `GET /api/auth/me` | Đã đăng nhập | Lấy thông tin tài khoản hiện tại |
-| `GET /api/users` | Admin | Xem danh sách người dùng |
-| `PATCH /api/users/:id` | Admin | Cập nhật trạng thái hoặc vai trò người dùng |
-| `GET /api/categories` | Đã đăng nhập | Xem danh mục |
-| `POST/PATCH/DELETE /api/categories...` | Admin | Quản lý danh mục |
-| `GET /api/courses` và `GET /api/courses/:id` | Đã đăng nhập | Xem danh sách và chi tiết khóa học |
-| `POST/PATCH/DELETE /api/courses...` | Teacher hoặc admin | Tạo, sửa và xóa khóa học |
-| `POST /api/courses/:id/enroll` | Student | Ghi danh vào khóa học |
-| `PATCH /api/courses/:id/progress` | Student | Cập nhật bài học đã hoàn thành |
-| `GET /api/enrollments/me` | Student | Xem các khóa học đã ghi danh |
-| `POST /api/courses/:courseId/lessons` | Teacher hoặc admin | Tạo bài học và tệp học liệu |
-| `PATCH /api/lessons/:id`, `DELETE /api/lessons/:id` | Teacher hoặc admin | Sửa hoặc xóa bài học |
-| `POST /api/courses/:courseId/assignments` | Teacher hoặc admin | Tạo bài tập |
-| `PATCH /api/assignments/:id`, `DELETE /api/assignments/:id` | Teacher hoặc admin | Sửa hoặc xóa bài tập |
-| `POST /api/assignments/:id/submissions` | Student | Nộp bài và tệp đính kèm |
-| `PATCH /api/submissions/:id/grade` | Teacher hoặc admin | Chấm bài và lưu nhận xét |
+| `GET /api/users` | Quản trị viên | Xem danh sách người dùng |
+| `PATCH /api/users/:id` | Quản trị viên | Cập nhật vai trò hoặc trạng thái tài khoản |
+| `GET /api/categories` | Đã đăng nhập | Xem danh mục khóa học |
+| `POST/PATCH/DELETE /api/categories...` | Quản trị viên | Quản lý danh mục |
+| `GET /api/courses`, `GET /api/courses/:id` | Đã đăng nhập | Xem danh sách và chi tiết khóa học |
+| `POST/PATCH/DELETE /api/courses...` | Giảng viên hoặc quản trị viên | Tạo, cập nhật và xóa khóa học |
+| `POST /api/courses/:id/enroll` | Sinh viên | Ghi danh vào khóa học |
+| `PATCH /api/courses/:id/progress` | Sinh viên | Cập nhật tiến độ bài học |
+| `GET /api/enrollments/me` | Sinh viên | Xem các khóa học đã ghi danh |
+| `POST /api/courses/:courseId/lessons` | Giảng viên hoặc quản trị viên | Tạo bài học và thêm học liệu |
+| `PATCH /api/lessons/:id`, `DELETE /api/lessons/:id` | Giảng viên hoặc quản trị viên | Cập nhật hoặc xóa bài học |
+| `POST /api/courses/:courseId/assignments` | Giảng viên hoặc quản trị viên | Tạo bài tập |
+| `PATCH /api/assignments/:id`, `DELETE /api/assignments/:id` | Giảng viên hoặc quản trị viên | Cập nhật hoặc xóa bài tập |
+| `POST /api/assignments/:id/submissions` | Sinh viên | Nộp bài và tệp đính kèm |
+| `PATCH /api/submissions/:id/grade` | Giảng viên hoặc quản trị viên | Lưu điểm và nhận xét |
 
-Các endpoint chi tiết bài tập, tệp bài học và tệp bài nộp được bảo vệ theo quan hệ sở hữu hoặc ghi danh tương ứng. Vì vậy, một JWT còn hạn không tự động cho phép truy cập mọi tài nguyên; backend vẫn kiểm tra tài khoản bị khóa, vai trò và quan hệ với khóa học trước khi xử lý.
+Các endpoint xem bài tập và tải tệp còn kiểm tra quan hệ giữa người dùng với bài tập hoặc khóa học. Tài khoản bị khóa cũng được kiểm tra ở backend, kể cả khi yêu cầu gửi kèm JWT còn hiệu lực.
 
 ## 6. Giao diện và quy trình sử dụng
 
-Các ảnh dưới đây được chụp từ bản chạy trình duyệt tại `http://localhost:5173`. Dashboard sinh viên thể hiện khu vực học tập của người đã đăng nhập; danh mục khóa học cho thấy luồng tìm lớp; trang chi tiết là nơi người học xem nội dung trước khi tiếp tục học. Hai ảnh còn lại minh họa các khu vực dành cho giảng viên và quản trị viên, qua đó cho thấy giao diện thay đổi theo vai trò tài khoản.
+Các hình dưới đây minh họa những khu vực chính của ứng dụng: trang tổng quan sinh viên, danh mục khóa học, trang nội dung khóa học, trang tổng quan giảng viên và chức năng quản trị người dùng. Hình ảnh giúp nhận diện luồng sử dụng; kết quả về nghiệp vụ và phân quyền được đánh giá riêng bằng kiểm thử API.
 
-![Hình 1. Dashboard của sinh viên](../screenshots/student-dashboard.png)
+![Hình 1. Trang tổng quan sinh viên](../screenshots/student-dashboard.png)
 
 ![Hình 2. Danh mục khóa học](../screenshots/course-catalog.png)
 
-![Hình 3. Chi tiết khóa học](../screenshots/course-detail.png)
+![Hình 3. Nội dung khóa học](../screenshots/course-detail.png)
 
-![Hình 4. Dashboard của giảng viên](../screenshots/teacher-dashboard.png)
+![Hình 4. Trang tổng quan giảng viên](../screenshots/teacher-dashboard.png)
 
 ![Hình 5. Quản trị người dùng](../screenshots/admin-users.png)
 
-Luồng sử dụng của sinh viên bắt đầu từ danh mục, chuyển sang chi tiết khóa học rồi ghi danh và theo dõi bài học. Luồng của giảng viên bắt đầu ở khu vực quản lý khóa học, nơi có thể chuẩn bị nội dung và bài tập trước khi mở lớp. Quản trị viên có một khu vực riêng để kiểm soát người dùng. Ảnh chụp chứng minh trạng thái giao diện quan sát được; các kết luận về API và bảo mật được dựa trên mã nguồn và kiểm thử, không suy ra chỉ từ hình ảnh.
+Sinh viên bắt đầu ở danh mục, mở trang chi tiết để xem khóa học rồi ghi danh và theo dõi bài học. Giảng viên quản lý khóa học, thêm học liệu và bài tập, sau đó xem bài làm để chấm điểm. Quản trị viên sử dụng các trang riêng để quản lý người dùng và danh mục. Hình minh họa không được dùng làm căn cứ khẳng định một phiên demo hiện tại đã được nghiệm thu.
 
-## 7. Hướng dẫn cài đặt và chạy
+## 7. Cài đặt và khởi chạy
 
-Môi trường cần Node.js từ phiên bản 22 và npm. Tại thư mục gốc, ưu tiên cài đúng phiên bản trong lockfile cho cả client và server:
+Yêu cầu Node.js 22 trở lên và npm. Từ thư mục gốc của repository, cài các dependency theo lockfile:
 
 ```bash
 npm ci
@@ -95,51 +100,51 @@ npm --prefix server ci
 npm --prefix client ci
 ```
 
-Lệnh `npm run install:all` vẫn có thể dùng khi phát triển và cần cập nhật dependency cùng lockfile.
-
-Để chạy thử với dữ liệu mẫu, dùng chế độ demo:
+Để chạy giao diện cùng MongoDB demo cục bộ:
 
 ```bash
 npm run dev:demo
 ```
 
-Chế độ demo khởi động MongoDB bằng `mongodb-memory-server` và lưu dữ liệu phát triển trong `server/.data`. Lần đầu chạy cần Internet để tải MongoDB binary. Giao diện mặc định ở `http://localhost:5173`, còn API ở `http://localhost:5000/api`. Ba tài khoản mẫu là `admin@classroom.local`, `teacher@classroom.local` và `student@classroom.local`, cùng dùng mật khẩu `Classroom@123`; đây chỉ là thông tin phục vụ trình diễn cục bộ.
+Lần đầu, `mongodb-memory-server` cần Internet để tải MongoDB binary. Dữ liệu demo được lưu trong `server/.data`. Nếu thư mục dữ liệu đang được một tiến trình MongoDB khác sử dụng, cần dừng tiến trình đó trước khi chạy lại hoặc đặt `DEMO_DB_PATH` thành thư mục mới bên trong `server/.data`; ứng dụng không xóa dữ liệu cũ để xử lý lỗi tương thích.
 
-Khi dùng MongoDB local hoặc Atlas, sao chép tệp cấu hình mẫu, điền `MONGODB_URI` và thay `JWT_SECRET` bằng chuỗi bí mật đủ mạnh. Git Bash, macOS và Linux dùng:
+Giao diện phát triển mặc định ở `http://localhost:5173`, API ở `http://localhost:5000/api`. Các tài khoản mẫu dùng mật khẩu `Classroom@123`:
+
+| Vai trò | Email |
+| --- | --- |
+| Quản trị viên | `admin@classroom.local` |
+| Giảng viên | `teacher@classroom.local` |
+| Sinh viên | `student@classroom.local` |
+
+Các tài khoản này chỉ phục vụ môi trường cục bộ. Người dùng mới đăng ký được gán vai trò sinh viên; quản trị viên có thể cấp vai trò giảng viên.
+
+Để kết nối MongoDB local hoặc Atlas, sao chép `server/.env.example` thành `server/.env`, cấu hình `MONGODB_URI` và thay `JWT_SECRET` bằng chuỗi ngẫu nhiên tối thiểu 32 ký tự. Có thể nạp dữ liệu mẫu rồi chạy ứng dụng bằng:
 
 ```bash
-cp server/.env.example server/.env
 npm run seed
 npm run dev
 ```
 
-Trong PowerShell, lệnh sao chép tương đương là `Copy-Item server/.env.example server/.env`. Với Atlas, cần cấu hình tài khoản cơ sở dữ liệu và danh sách IP được phép kết nối. Không đưa secret, mật khẩu thật hoặc dữ liệu cá nhân lên repository.
+Không dùng tài khoản demo, seed hoặc cấu hình phát triển với dữ liệu Production. Sau khi build frontend bằng `npm run build`, `npm start` chạy Express và phục vụ bản build.
 
-Các lệnh kiểm thử, build và chạy bản build là:
+## 8. Kiểm thử và kết quả build
 
-```bash
-npm test
-npm run build
-npm start
-```
+Backend được kiểm tra bằng `npm test`; bộ test bao gồm xác thực, phân quyền, quyền sở hữu khóa học, học liệu, ghi danh, bài tập, bài nộp, chấm điểm và tính lặp an toàn của seed. Frontend có bộ test riêng cho ánh xạ ảnh bìa theo môn học. Trong lần kiểm tra ghi nhận cho báo cáo, cả hai bộ test đều đạt và không có test thất bại hoặc bị bỏ qua.
 
-Sau khi build, frontend được biên dịch vào `client/dist`; lệnh `npm start` để Express phục vụ bản build tại `http://localhost:5000`. Chế độ `npm run dev` phù hợp cho phát triển giao diện với tự động tải lại.
-
-## 8. Kiểm thử và đánh giá
-
-Bộ kiểm thử API hoàn thành trên Windows với Node.js 24.18.1 và MongoDB 8.3.16, đạt **9/9 kiểm thử trong 3,28 giây**. Kết quả này được ghi nhận bằng lệnh `npm test`, bên cạnh việc build frontend cũng hoàn thành với Vite 6.4.6 trong 2,12 giây khi chạy `npm run build`. Việc tách hai kết quả giúp phân biệt kiểm tra nghiệp vụ phía server với kiểm tra khả năng biên dịch và đóng gói giao diện.
-
-| Hạng mục | Lệnh hoặc môi trường | Kết quả thực tế |
+| Hạng mục | Lệnh | Kết quả |
 | --- | --- | --- |
-| Kiểm thử API | `npm test` | PASS, 9/9 trong 3,28 giây |
-| Build giao diện | `npm run build` | PASS, Vite 6.4.6 trong 2,12 giây |
-| Audit dependency | `npm audit` ở thư mục gốc, server và client | 0 lỗ hổng được báo cáo |
-| Kiểm tra trình duyệt | Demo tại `localhost:5173` | Đã xác minh root và chụp 5 màn hình theo vai trò/chức năng |
+| Kiểm thử backend | `npm test` | PASS, 11/11 |
+| Kiểm thử frontend | `npm --prefix client test` | PASS, 7/7 |
+| Tổng số kiểm thử | Hai lệnh trên | PASS, 18/18; 0 thất bại, 0 bỏ qua |
+| Build frontend | `npm run build` | PASS; Vite hoàn tất trong 1,61 giây ở lần chạy ghi nhận |
+| JavaScript | Vite build | 237,14 KB; gzip 74,60 KB |
+| CSS | Vite build | 20,63 KB; gzip 5,37 KB |
+| Kiểm tra dependency | `npm audit` tại root, server và client | Cả ba báo cáo 0 vulnerabilities |
 
-Kết quả kiểm thử được đọc cùng các thay đổi bảo mật ở backend: route đăng nhập và đăng ký có giới hạn tần suất, route nghiệp vụ yêu cầu JWT, còn quyền admin, teacher và student được kiểm tra ở server. Mã nguồn đã được tạo repository GitHub công khai tại https://github.com/CodeWithBao/online-classroom-mern; repository không chứa node_modules, .env hoặc dữ liệu MongoDB cục bộ.
+API health check và đăng nhập tài khoản sinh viên đã được kiểm tra trên dịch vụ đang chạy. Lệnh khởi chạy thêm một bản `dev:demo` không hoàn tất do thư mục dữ liệu MongoDB hiện có đang bị tiến trình khác khóa; vì vậy báo cáo không kết luận lần chạy demo mới hoặc nghiệm thu giao diện đã thành công. Các file dữ liệu không bị xóa.
 
-## 9. Kết luận và hướng phát triển
+## 9. Kết luận
 
-Phiên bản hoàn thành đã nối được ba lớp chính của một ứng dụng MERN: giao diện React, API Express/Node.js và dữ liệu MongoDB. Các vai trò người dùng được phản ánh cả trên giao diện lẫn ở middleware backend; mô hình dữ liệu tách ghi danh, bài tập, bài học và bài nộp để hỗ trợ quy trình học tập có theo dõi. Kết quả 9/9 kiểm thử API đạt, build frontend thành công và năm ảnh chụp từ trình duyệt cung cấp cơ sở kiểm chứng cho phạm vi đã mô tả.
+Online Classroom hiện thực hóa các quy trình cơ bản của một lớp học trực tuyến trên kiến trúc MERN. Mô hình dữ liệu tách người dùng, khóa học, ghi danh, bài học, bài tập và bài nộp; các quan hệ này hỗ trợ theo dõi tiến độ và lưu kết quả chấm. Phân quyền được kiểm tra tại backend, còn React cung cấp giao diện phù hợp với từng vai trò.
 
-Hướng phát triển có thể tập trung vào mở rộng thông báo hạn nộp, báo cáo tiến độ theo khóa học, tìm kiếm nâng cao và cải thiện cơ chế lưu trữ tệp khi triển khai thật. Những nội dung này chưa được xem là chức năng đã hoàn thành trong phiên bản báo cáo. Nếu đưa hệ thống lên môi trường công khai, cần thay tài khoản demo, quản lý secret ngoài mã nguồn, cấu hình MongoDB/Atlas phù hợp và bổ sung quy trình giám sát, sao lưu và phân quyền vận hành.
+Kết quả kiểm thử ghi nhận 18/18 test đạt, build frontend thành công và ba lần kiểm tra dependency không báo lỗ hổng. Phiên chạy demo riêng chưa được xác minh hoàn tất vì dữ liệu đang được một tiến trình khác sử dụng. Trong quá trình triển khai thực tế, cần cấu hình MongoDB và secret riêng, thay thông tin tài khoản mẫu, đồng thời bổ sung sao lưu, giám sát và chính sách lưu trữ tệp phù hợp.

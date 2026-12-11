@@ -11,7 +11,7 @@
     "build": "npm --prefix client run build",
     "test": "npm --prefix server test",
     "seed": "npm --prefix server run seed",
-    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/src/**/*.js\" \"server/test/**/*.js\""
+    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"client/test/**/*.js\" \"server/src/**/*.js\" \"server/test/**/*.js\""
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
