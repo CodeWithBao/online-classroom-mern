@@ -1,24 +1,35 @@
-# ClassRoom — Hệ thống lớp học trực tuyến
+# ClassRoom – Hệ thống lớp học trực tuyến
 
-ClassRoom hỗ trợ tổ chức khóa học trực tuyến với ba vai trò: quản trị viên, giảng viên và sinh viên. Giảng viên quản lý khóa học, bài học, bài tập và kết quả chấm; sinh viên ghi danh, theo dõi tiến độ và nộp bài; quản trị viên quản lý tài khoản và danh mục.
+Đồ án cuối kỳ môn Lập trình Web
 
-## Chức năng chính
+**Sinh viên:** Phạm Đình Bảo
 
-- Đăng ký, đăng nhập và phân quyền theo vai trò.
-- Quản lý khóa học, danh mục, bài học dạng văn bản/video/PDF và bài tập có hạn nộp.
-- Ghi danh, đánh dấu bài học đã hoàn thành, nộp bài và nhận điểm cùng nhận xét.
-- Bảo vệ API bằng JWT, kiểm tra quyền truy cập tại backend và giới hạn tần suất đăng nhập/đăng ký.
+**MSSV:** 1822040642
 
-## Công nghệ
+## Giới thiệu
 
-- **Frontend:** React, Vite, React Router, Context API.
-- **Backend:** Node.js, Express, REST API.
-- **Cơ sở dữ liệu:** MongoDB với Mongoose.
-- **Bảo mật:** JWT và bcrypt.
+ClassRoom là website hỗ trợ học tập và quản lý lớp học trực tuyến. Giảng viên có thể tạo khóa học, đăng tài liệu, giao bài tập và chấm điểm. Sinh viên có thể đăng ký khóa học, xem bài giảng, nộp bài và theo dõi kết quả học tập của mình.
 
-## Cài đặt
+## Chức năng
 
-Yêu cầu Node.js 22 trở lên và npm. Tại thư mục gốc:
+- **Sinh viên:** Đăng ký khóa học, xem bài học, tải tài liệu, nộp bài tập và xem điểm.
+- **Giảng viên:** Quản lý khóa học, đăng tài liệu, tạo bài tập và chấm điểm.
+- **Quản trị viên:** Quản lý tài khoản, phân quyền và danh mục khóa học.
+
+## Công nghệ sử dụng
+
+| Thành phần | Công nghệ |
+|---|---|
+| Frontend | React, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Cơ sở dữ liệu | MongoDB, Mongoose |
+| Xác thực | JWT, bcrypt |
+
+## Cài đặt và khởi chạy
+
+Yêu cầu Node.js 22 trở lên.
+
+Cài đặt thư viện:
 
 ```bash
 npm ci
@@ -26,36 +37,38 @@ npm --prefix server ci
 npm --prefix client ci
 ```
 
-## Khởi chạy
-
-Để chạy ứng dụng với cơ sở dữ liệu MongoDB demo cục bộ:
+Khởi chạy với dữ liệu mẫu:
 
 ```bash
 npm run dev:demo
 ```
 
-Lần đầu chạy cần kết nối Internet để tải MongoDB binary. Giao diện ở <http://localhost:5173>, API ở <http://localhost:5000/api>. Chế độ demo lưu dữ liệu trong `server/.data` và không xóa dữ liệu hiện có. Nếu thư mục đang được một tiến trình MongoDB khác sử dụng, hãy dừng tiến trình đó hoặc đặt `DEMO_DB_PATH` thành một thư mục con mới trong `server/.data`; dữ liệu cũ không bị tự động xóa khi gặp lỗi tương thích.
+Truy cập: http://localhost:5173
 
-Để dùng MongoDB local hoặc MongoDB Atlas, sao chép `server/.env.example` thành `server/.env`, cấu hình `MONGODB_URI` và đặt `JWT_SECRET` ngẫu nhiên có ít nhất 32 ký tự. Sau đó chạy:
+Lần đầu khởi chạy cần kết nối Internet để tải MongoDB.
+
+### Tài khoản mẫu
+
+| Vai trò | Email |
+|---|---|
+| Admin | admin@classroom.local |
+| Teacher | teacher@classroom.local |
+| Student | student@classroom.local |
+
+Mật khẩu: `Classroom@123`
+
+### Sử dụng MongoDB riêng
+
+Sao chép file `server/.env.example` thành `server/.env`, sau đó cấu hình `MONGODB_URI` và `JWT_SECRET`. JWT secret phải có ít nhất 32 ký tự.
 
 ```bash
 npm run seed
 npm run dev
 ```
 
-## Tài khoản demo
+Chỉ sử dụng dữ liệu và tài khoản mẫu trong môi trường phát triển.
 
-Ba tài khoản dưới đây dùng chung mật khẩu `Classroom@123`:
-
-| Vai trò | Email |
-| --- | --- |
-| Quản trị viên | `admin@classroom.local` |
-| Giảng viên | `teacher@classroom.local` |
-| Sinh viên | `student@classroom.local` |
-
-Chỉ dùng tài khoản mẫu ở môi trường phát triển cục bộ. Đăng ký mới tạo tài khoản sinh viên; quản trị viên có thể cấp vai trò giảng viên.
-
-## Kiểm thử và build
+## Kiểm thử
 
 ```bash
 npm test
@@ -63,4 +76,37 @@ npm --prefix client test
 npm run build
 ```
 
-`npm start` chạy API và phục vụ giao diện đã build sau khi cấu hình MongoDB. Cấu trúc chính gồm `client/src` cho giao diện, `server/src` cho API/nghiệp vụ/schema và `docs` cho báo cáo đồ án.
+## Giao diện
+
+### Danh sách khóa học
+
+![Danh sách khóa học](screenshots/course-catalog.png)
+
+### Trang sinh viên
+
+![Trang sinh viên](screenshots/student-dashboard.png)
+
+### Chi tiết khóa học
+
+![Chi tiết khóa học](screenshots/course-detail.png)
+
+### Trang giảng viên
+
+![Trang giảng viên](screenshots/teacher-dashboard.png)
+
+### Trang quản trị
+
+![Trang quản trị](screenshots/admin-users.png)
+
+## Báo cáo
+
+[Xem báo cáo đồ án (PDF)](docs/bao-cao.pdf)
+
+## Tài liệu tham khảo
+
+- [React](https://react.dev/)
+- [Express.js](https://expressjs.com/)
+- [MongoDB](https://www.mongodb.com/)
+- [Mongoose](https://mongoosejs.com/)
+
+Ảnh bìa sách được tham khảo từ Open Library và Eloquent JavaScript. Bản quyền thuộc về các tác giả và nhà xuất bản tương ứng.
