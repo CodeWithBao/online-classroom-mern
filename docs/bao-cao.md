@@ -3,7 +3,6 @@
 Báo cáo cuối kỳ môn Lập trình Web
 
 Sinh viên thực hiện: **Phạm Đình Bảo**  
-Mã số sinh viên: **1822040642**  
 Hình thức thực hiện: **Cá nhân**  
 Công nghệ: **MongoDB, Express, React và Node.js (MERN)**
 
