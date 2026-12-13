@@ -125,7 +125,7 @@ def build(source, fonts, output):
         canvas.setFillColor(color['primary'])
         canvas.setFont('Arial', 9)
         canvas.drawString(margin, height - 29, 'ONLINE CLASSROOM | BÁO CÁO CUỐI KỲ')
-        canvas.drawString(margin, 27, AUTHOR + ' | 1822040642')
+        canvas.drawString(margin, 27, AUTHOR)
         canvas.drawRightString(width - margin, 27, str(doc.page + 1))
         canvas.restoreState()
 
@@ -221,7 +221,7 @@ def build(source, fonts, output):
         # Technical report: restrained template 01. No invented institution or lecturer.
         content = {'kicker': 'BÁO CÁO CUỐI KỲ', 'hero': 'Online<br/>Classroom',
                    'summary': 'Ứng dụng lớp học trực tuyến.<br/>Thiết kế và triển khai với MERN.',
-                   'meta': 'Phạm Đình Bảo<br/>MSSV: 1822040642<br/>Bài làm cá nhân'}
+                   'meta': 'Phạm Đình Bảo<br/>Bài làm cá nhân'}
         render_cover('01', content, str(tmp / 'cover.pdf'), palette=PALETTE,
                      fonts={'sans': 'Arial', 'serif': 'Arial', 'latin': 'Arial', 'kai': 'Arial'})
         writer = PdfWriter()
