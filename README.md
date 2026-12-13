@@ -1,6 +1,6 @@
 # ClassRoom – Hệ thống lớp học trực tuyến
 
-Đồ án cuối kỳ môn Lập trình Web
+Đồ án cuối kỳ môn Phát triển ứng dụng web – Lớp 037021002
 
 **Sinh viên:** Phạm Đình Bảo
 
@@ -37,7 +37,9 @@ npm --prefix server ci
 npm --prefix client ci
 ```
 
-Khởi chạy với dữ liệu mẫu:
+Trên Windows, sau khi cài thư viện, nhấp đúp [RUN.bat](RUN.bat) và đợi thông báo `Demo ready`. Tệp này mặc định dùng thư mục dữ liệu riêng `server/.data/classroom-demo`.
+
+Hoặc chạy trực tiếp trong terminal với dữ liệu mẫu mặc định:
 
 ```bash
 npm run dev:demo
@@ -100,7 +102,7 @@ npm run build
 
 ## Báo cáo
 
-[Xem báo cáo đồ án (PDF)](docs/bao-cao.pdf)
+[Xem báo cáo đồ án (PDF)](docs/Bao_cao_ClassRoom_037021002_Pham_Dinh_Bao.pdf)
 
 ## Tài liệu tham khảo
 
