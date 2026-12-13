@@ -4,7 +4,7 @@ ClassRoom là ứng dụng MERN dành cho các lớp học có bài đọc, vide
 
 ![Trang tổng quan của sinh viên với ba khóa học đang theo học](screenshots/03-student-dashboard.png)
 
-[Chạy thử](#chạy-thử) · [Tài khoản mẫu](#tài-khoản-mẫu) · [Giao diện](#giao-diện) · [Báo cáo PDF](docs/ClassRoom_1822040642_DNTU.pdf) · [Bản Word](docs/ClassRoom_1822040642_DNTU.docx)
+[Chạy thử](#chạy-thử) · [Tài khoản mẫu](#tài-khoản-mẫu) · [Giao diện](#giao-diện) · [Báo cáo PDF](docs/ClassRoom-DNTU.pdf) · [Bản Word](docs/ClassRoom-DNTU.docx)
 
 ## Chạy thử
 
@@ -166,6 +166,6 @@ Lệnh cuối tạo thư mục `client/dist`. Sau khi cấu hình MongoDB riêng
 **Phát triển ứng dụng web · 037021002**  
 Trường Đại học Công nghệ Đồng Nai · Khoa Công nghệ thông tin  
 Giảng viên hướng dẫn **Trần Sơn Hải**  
-Sinh viên thực hiện **Phạm Đình Bảo** · MSSV **1822040642**
+Sinh viên thực hiện **Phạm Đình Bảo**
 
 Tài liệu kỹ thuật: [React](https://react.dev/) · [Express](https://expressjs.com/) · [MongoDB](https://www.mongodb.com/) · [Mongoose](https://mongoosejs.com/). Ảnh bìa sách tham khảo từ [Open Library](https://openlibrary.org/) và [Eloquent JavaScript](https://eloquentjavascript.net/).
