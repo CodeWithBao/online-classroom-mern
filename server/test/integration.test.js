@@ -31,7 +31,9 @@ const pdf = Buffer.from(
   "%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF",
 );
 before(async () => {
-  mongo = await MongoMemoryServer.create();
+  mongo = await MongoMemoryServer.create({
+    instance: { args: process.platform === "linux" ? ["--nounixsocket"] : [] },
+  });
   await mongoose.connect(mongo.getUri());
   await Promise.all(Object.values(models).map((m) => m.init()));
   for (const role of ["admin", "teacher", "student", "other"]) {
@@ -85,6 +87,15 @@ test("complete classroom workflows and authorization", async (t) => {
         password: "12345678",
       });
       assert.equal(minimum.status, 201);
+      const credentials = { email: "minimum@test.local", password: "12345678" };
+      const duplicate = await request(app)
+        .post("/api/auth/register")
+        .send({ name: "Duplicate", ...credentials });
+      assert.equal(duplicate.status, 409);
+      const invalidLogin = await request(app)
+        .post("/api/auth/login")
+        .send({ ...credentials, password: "incorrect" });
+      assert.equal(invalidLogin.status, 401);
       assert.equal(
         (
           await request(app)
@@ -490,6 +501,7 @@ test("complete classroom workflows and authorization", async (t) => {
       await api("patch", `/users/${users.student._id}`).send({
         isBlocked: false,
       });
+      assert.equal((await api("get", "/auth/me", "student")).status, 200);
       assert.equal(
         (
           await api("patch", `/users/${users.other._id}`).send({
