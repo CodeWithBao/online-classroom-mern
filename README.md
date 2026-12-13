@@ -1,7 +1,7 @@
 # ClassRoom — Hệ thống lớp học trực tuyến
 
 **Bài tiểu luận cuối kỳ môn Lập trình Web (MERN Stack)**  
-**Sinh viên: Phạm Đình Bảo — MSSV: 1822040642**  
+**Sinh viên: Phạm Đình Bảo**  
 Repository: https://github.com/CodeWithBao/online-classroom-mern
 
 ClassRoom tổ chức việc học theo từng khóa học. Giảng viên chuẩn bị bài đọc, tài liệu PDF, liên kết video và giao bài tập; sinh viên ghi danh, theo dõi các bài đã học rồi nộp bài ngay trong lớp. Điểm và nhận xét được lưu cùng bài nộp để sinh viên có thể xem lại. Quản trị viên phụ trách tài khoản và danh mục khóa học.

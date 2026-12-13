@@ -2,7 +2,7 @@
   "name": "online-classroom",
   "version": "1.0.0",
   "private": true,
-  "description": "Hệ thống lớp học trực tuyến — Phạm Đình Bảo, 1822040642",
+  "description": "Hệ thống lớp học trực tuyến — Phạm Đình Bảo",
   "scripts": {
     "install:all": "npm install && npm --prefix server install && npm --prefix client install",
     "dev": "concurrently -k -n API,WEB \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
