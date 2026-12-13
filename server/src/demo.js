@@ -62,10 +62,13 @@ if (
 
 const lockPath = join(realDbPath, "mongod.lock");
 try {
-  await lstat(lockPath);
-  throw new Error(
-    `The demo database has a MongoDB lock file at ${lockPath}. Confirm no MongoDB process is using this directory, then choose another DEMO_DB_PATH under server/.data or resolve the stale lock manually. The lock and database files were not changed.`,
-  );
+  // A clean MongoDB shutdown leaves an empty lock file. MongoDB still
+  // acquires its own exclusive lock when opening the directory.
+  const lock = await lstat(lockPath);
+  if (!lock.isFile() || lock.size > 0)
+    throw new Error(
+      `The demo database has a MongoDB lock file at ${lockPath}. Confirm no MongoDB process is using this directory, then choose another DEMO_DB_PATH under server/.data or resolve the stale lock manually. The lock and database files were not changed.`,
+    );
 } catch (error) {
   if (error.code !== "ENOENT") throw error;
 }
@@ -73,7 +76,12 @@ try {
 let mongo;
 try {
   mongo = await MongoMemoryServer.create({
-    instance: { dbPath, storageEngine: "wiredTiger", dbName: "classroom" },
+    instance: {
+      args: process.platform === "linux" ? ["--nounixsocket"] : [],
+      dbPath,
+      storageEngine: "wiredTiger",
+      dbName: "classroom",
+    },
   });
 } catch (error) {
   const message = error?.message || String(error);
